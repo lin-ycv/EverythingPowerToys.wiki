@@ -156,7 +156,7 @@ You can drag a result from PTR to copy the file/folder to the dropped location, 
 
 ## TOML File
 
-The `settings.toml` file in the install directory `%LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Plugins` is mainly for achieving filter functions with Everything 1.4, as the filters are not available to the SDK, so it has to be implemented separately.
+The `settings.toml` file in the install directory `%LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Plugins` is only for achieving filter functions with Everything 1.4, as the filters are not available to the SDK, so it has to be implemented separately. If you are using Everything 1.5, this file has no effects as of v0.86.0.
 
 ![](resources/toml.png)
 
