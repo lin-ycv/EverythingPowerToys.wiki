@@ -22,22 +22,28 @@ The following programs needs to be installed and running to use EPT
 1) [Chocolatey](https://chocolatey.org/install) : `choco install everythingpowertoys`
     - Chocolatey needs to be installed separately
     - Chocolatey package updates pretty fast
+    - Only published x64, not ARM64
     - Chocolately dependencies will only check for `Everything 1.4`
       > PowerToys: `choco install powertoys`
 2) [Scoop](https://scoop.sh/) : `scoop bucket add extras | scoop install extras/everything-powertoys`
     - Scoop needs to be installed separately
     - Scoop package updates pretty fast
+    - Autodetects x64 or ARM64
     - Dependencies are only listed as suggestions, needs to be installed separately
       > PowerToys: `scoop bucket add extras | scoop install extras/powertoys`<br>
       > Everything: `scoop bucket add extras | scoop install extras/everything` OR `scoop bucket add versions | scoop install versions/everything-alpha`
 3) [Self-Extraction Installer](https://github.com/lin-ycv/EverythingPowerToys/releases/latest) (EXE) :
     - Some AV will detect the installer as malicious, either allow the EXE or use the ZIP file instead
     - Powertoys and Everything needs to be installed separately
+    - Have both x64 and ARM64
+      - If you're unsure whether to use x64 or ARM64, try x64 first.
     1) Exit Powertoys
     2) Run EXE
     3) Restart PowerToys
 4) [Manual Installation](https://github.com/lin-ycv/EverythingPowerToys/releases/latest) (ZIP) :
     - Powertoys and Everything needs to be installed separately 
+    - Have both x64 and ARM64
+      - If you're unsure whether to use x64 or ARM64, try x64 first.
     1) Exit Powertoys
     2) Extract the folder in the zip file to `%LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Plugins`
     3) Restart PowerToys
