@@ -19,34 +19,38 @@ The following programs needs to be installed and running to use EPT
 
 ## EPT Installation methods
 
-1) [WinGet](https://github.com/microsoft/winget-cli/releases/latest) : `winget install lin-ycv.EverythingPowerToys`
-    - WinGet comes preinstalled with Windows 11 and Windows 10 version 1809+
-    - **WinGet package updates require review, newest version is not immediately available after an update.**
-    - No dependencies are listed, install Powertoys and Everything separately
-      > PowerToys: `winget install microsoft.powertoys`<br>
-      > Everything: `winget install voidtools.everything` OR `winget install voidtools.everything.alpha`
-2) [Chocolatey](https://chocolatey.org/install) : `choco install everythingpowertoys`
+1) [Chocolatey](https://chocolatey.org/install) : `choco install everythingpowertoys`
     - Chocolatey needs to be installed separately
     - Chocolatey package updates pretty fast
     - Chocolately dependencies will only check for `Everything 1.4`
       > PowerToys: `choco install powertoys`
-3) [Scoop](https://scoop.sh/) : `scoop bucket add extras | scoop install extras/everything-powertoys`
+2) [Scoop](https://scoop.sh/) : `scoop bucket add extras | scoop install extras/everything-powertoys`
     - Scoop needs to be installed separately
     - Scoop package updates pretty fast
     - Dependencies are only listed as suggestions, needs to be installed separately
       > PowerToys: `scoop bucket add extras | scoop install extras/powertoys`<br>
       > Everything: `scoop bucket add extras | scoop install extras/everything` OR `scoop bucket add versions | scoop install versions/everything-alpha`
-4) [Self-Extraction Installer](https://github.com/lin-ycv/EverythingPowerToys/releases/latest) (EXE) :
+3) [Self-Extraction Installer](https://github.com/lin-ycv/EverythingPowerToys/releases/latest) (EXE) :
     - Some AV will detect the installer as malicious, either allow the EXE or use the ZIP file instead
     - Powertoys and Everything needs to be installed separately
     1) Exit Powertoys
     2) Run EXE
     3) Restart PowerToys
-5) [Manual Installation](https://github.com/lin-ycv/EverythingPowerToys/releases/latest) (ZIP) :
+4) [Manual Installation](https://github.com/lin-ycv/EverythingPowerToys/releases/latest) (ZIP) :
     - Powertoys and Everything needs to be installed separately 
     1) Exit Powertoys
     2) Extract the folder in the zip file to `%LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Plugins`
     3) Restart PowerToys
+5) ~~[WinGet](https://github.com/microsoft/winget-cli/releases/latest) : `winget install lin-ycv.EverythingPowerToys`~~
+    - WinGet comes preinstalled with Windows 11 and Windows 10 version 1809+
+    - **WinGet package updates require review, newest version is not immediately available after an update.**
+      - Due to [AV False-Positives](https://github.com/microsoft/winget-pkgs/pull/190443#issuecomment-2508047450), new releases cannot be push onto winget
+      - Support for Winget is dropped from 0.86.0 and onwards, older published versions will remain in place
+      - I've tried `NSIS`, `Inno Setup`, `WinRAR`, `7zip`, and various self coded installers, none of them could create a clean exe installer that doesn't trip AV FP
+      - If you have a solution, please open a [PR](https://github.com/lin-ycv/EverythingPowerToys/pulls) or [Discussion](https://github.com/lin-ycv/EverythingPowerToys/discussions/new/choose)
+    - No dependencies are listed, install Powertoys and Everything separately
+      > PowerToys: `winget install microsoft.powertoys`<br>
+      > Everything: `winget install voidtools.everything` OR `winget install voidtools.everything.alpha`
 
 ## Plugin Features
 
