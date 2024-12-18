@@ -21,13 +21,18 @@ To get this repo working with [PowerToys](https://github.com/microsoft/PowerToys
 3. Fork this repo
 4. Clone or download the fork into your local PowerToys repo (PowerToys\src\modules\launcher\Plugins)  
 `cd .\src\modules\launcher\Plugins`  
-`git clone https://github.com/lin-ycv/EverythingPowerToys.git --depth 1`
-5. In VS, add local clone as an existing project to PowerToy's Plugins folder (modules\launcher\Plugins)
-6. Develop and compile as needed
+`git clone https://github.com/lin-ycv/EverythingPowerToys.git --depth 1`<br>
+`cd ../../../../`
+5. Target a PT release to develop for by creating a detached head at that tag<br>
+`git log` find the commit you want to detach from, copy the commit hash and press `q` to exit log<br>
+`git checkout ##########################################`
+6. In VS, add local clone as an existing project to PowerToy's Plugins folder (modules\launcher\Plugins)
+7. Develop and compile as needed
 
 To pull updates from [PowerToys](https://github.com/microsoft/PowerToys):
-1. discard changes  
-`git restore PowerToys.sln`
+1. discard changes to PT and exit detached head <br>
+`git reset --hard`<br>
+`git checkout main`
 2. pull updates  
 `git pull`
 3. add existing project (step 5)
