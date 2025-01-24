@@ -15,7 +15,7 @@ There's 2 places where settings for EPT is available: [PowerToys Settings](#powe
 
 Additional options for the result, when a result is highlighted, some icons will display on the right, each icon corresponds to an option. Depending on what type the result is, some options might not show (ie: `run as` options will only show if it's a program/shortcut).
 
-As of v0.85.1, there are 6 possible options:
+As of v0.88.0, there are 9 possible options:
 
 0. **Open folder**: opens the folder containing the result in file explorer
     - Hotkey: `Ctrl+Shift+E`
@@ -31,6 +31,10 @@ As of v0.85.1, there are 6 possible options:
     - Hotkey: `Ctrl+Shift+C`
 6. **Open in custom program**: uses a custom program to open the selected file/folder (requires some configuration, does not support all program)
     - Hotkey: `Ctrl+N`
+7. **Delete file/folder**: deletes the file/folder. Note that this deletion is instant without requiring confirmation from the user. Also note that by default PT Run shows the previous result upon the next activation, meaning the file/folder you deleted will still be shown. Due to this *buggy* behaviour, this option is not enabled by default. 
+    - Hotkey: `Ctrl+Del`
+8. **Right click context menu**: displays the extended context menu for the file/folder. This context menu should be in theory the same context menu you'll see when shift+right clicking on the item in file explorer. The only option you won't see on the menu is Rename for obvious reasons. If you use the delete option in the context menu, the same *buggy* behaviour from **7** will occur. Note that when using the hotkey to call the menu, the menu will be displayed where your mouse cursor is, and not where the menu button is.
+   - Hotkey: `Ctrl+M`
 
 The order of the numbers will dictate the order the icons appear in the context menu.
 
@@ -38,15 +42,15 @@ The order of the numbers will dictate the order the icons appear in the context 
 
 ### Sort
 
-Changed how the display results are ordered, by default it uses the same sort method as Everything's default sort method, `NAME_ASCENDING`. This is done to provide a consistent user experience to first time users.
+Changed how the display results are ordered, by default it uses the same sort method as Everything's default sort method: `NAME_ASCENDING`. This is done to provide a consistent user experience to first time users.
 
-This option is independent of Everything's sort setting, and does not override the sort method set in Everything. The recommended sort method is `DATE_MODIFIED_DESCENDING`, but you may test different options to find the one that best fits your use case.
+This option is independent of Everything's sort setting, and does not override the sort method set in Everything. The recommended sort method is `DATE_MODIFIED_DESCENDING` or `RUN_COUNT_DESCENDING`, but you may test different options to find the one that best fits your use case.
 
 ### Max
 
 The maximum number of results to show in PTR. 
 
-Default is set to 5 because of the [`Show more`](#show-more) option that's available. You can increase this number as needed.
+Default is set to 10 because of the [`Show more`](#show-more) option that's available. You can increase this number as needed.
 
 ### Query Prefix
 
@@ -72,13 +76,6 @@ Provide the path to the executable file of the program you wish to use to launch
 This is for [Context Menu](#context-menu) option 6.<br>
 Depending on how the program you wish to use accepts start arguments, you'll have to configure this accordingly. Read the documentation for the program you wish to use.
 
-This is processed as an interpolated string; you may do code injection if needed.
-
-```c#
-process.StartInfo.Arguments = $"\"{_customArg.Replace("$P", record.Path)}\"";
-```
-REF: https://github.com/lin-ycv/EverythingPowerToys/blob/8f1e839b123eb425cafce4e98ba2c618b2808702/ContextMenuLoader.cs#L240C37-L240C114
-
 ### Copy
 
 This checkbox swaps the shortcut for [Context Menu](#context-menu) `Copy` and `Copy path`
@@ -93,17 +90,20 @@ Do note that resolving environment variables will impact query speed.
 
 By default, Everything uses the query to search for file names only. By enabling this feature, Everything will also match the query to the file path, such that if you search for `files`, `C:\Program Files\Everything\Everything.exe` will also be returned as a valid result.
 
-Do note that [Match Path creates conflicts with Regex](https://www.voidtools.com/forum/viewtopic.php?p=67797#p67797), it is recommended that you use `\` or `/` to search the path instead of enabling this feature (ie: `\program windows` will search for a filename containing windows that has the word program in its file path)
+Do note that [Match Path creates conflicts with Regex](https://www.voidtools.com/forum/viewtopic.php?p=67797#p67797), it is recommended that you use `\` to search the path instead of enabling this feature (ie: `\program windows` will search for a filename containing windows that has the word program in its file path)
 
 ### Preview
 
 PTR will try to preview the content of the result as an icon. 
 
-If you use cloud drives (One Drive, Google Drive, Drop Box..etc), when trying to preview the content of a online file (without local cache), it **might** create slowdowns, or temporary freezes if the max value is very high.
+If you use cloud drives (One Drive, Google Drive, Drop Box..etc), when trying to preview the content of a online file (without local cache), it **might** create slowdowns, or temporary freezes if the max value is very high or if your connection to the cloud drive is very slow.
 
 ![](resources/preview.png)
 
-Without preview option, files will have an icon of ![](https://rawcdn.githack.com/lin-ycv/EverythingPowerToys/69b10312bfb596089d1f54c9977b8cceca549221/Images/file.png) while folders will have an icon of ![](https://rawcdn.githack.com/lin-ycv/EverythingPowerToys/69b10312bfb596089d1f54c9977b8cceca549221/Images/folder.png)
+Without preview option, files will have an icon of  
+![](https://rawcdn.githack.com/lin-ycv/EverythingPowerToys/69b10312bfb596089d1f54c9977b8cceca549221/Images/file.png)  
+while folders will have an icon of  
+![](https://rawcdn.githack.com/lin-ycv/EverythingPowerToys/69b10312bfb596089d1f54c9977b8cceca549221/Images/folder.png)
 
 ### Query Text
 
@@ -111,7 +111,7 @@ When enabled, highlighting search results will change the query text.
 
 This may behaviour *might* be desirable if you're doing incremental searches, such as searching for a folder, highlighting the folder to search further inside the folder. 
 
-While this is the default behaviour for the search plugin in PTR, I prefer to have the query text constant, so I can add or remove query quickly if I don't see the result I want, so this feature is not enabled by default.
+While this is the default behaviour for the search plugin in PTR, I prefer to have the query text constant, so I can add or remove query keywords quickly if I don't see the result I want, so this feature is not enabled by default.
 
 ![](resources/query.gif)
 
@@ -146,6 +146,10 @@ By pressing Cancel, you'll close the window, but still get notified the next tim
 *You'll need to manually exit out of PT before the updater can successfully update EPT, you'll receive an error if PT is still running<br>
 ![](resources/stillPT.png)
 
+### Debug
+
+Keep this option on `Error` unless you wish to report a bug with additional debugging information, in which case you can switch to `Trace` or `Debug`. Debug minimizes personal information while Trace aims to provides as much info as possible.
+
 ### Drag and Drop
 
 EPT supports the drag and drop feature of PTR.
@@ -160,6 +164,6 @@ The `settings.toml` file in the install directory `%LOCALAPPDATA%\Microsoft\Powe
 
 ![](resources/toml.png)
 
-With 1.5a, the toml is not really needed, as the default and custom filters set in Everything is available to the SDK. In 1.5a, the filters can be customized in `Search -> Organize Filters...` (Ctrl+Shift+K)
+With 1.5, the default and custom filters set in Everything is available to the SDK. In 1.5, the filters can be customized in `Search -> Organize Filters...` (Ctrl+Shift+K)
 
 ![](resources/aFilter.png)
