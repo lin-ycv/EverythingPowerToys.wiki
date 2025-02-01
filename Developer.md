@@ -6,9 +6,8 @@ If you want to develop a feature or fix a bug for this project, you'll need to f
 
 - [Visual Studio (VS)](https://visualstudio.microsoft.com/downloads/) 2022 Community Edition (or higher)
   - `.NET desktop development` needs to be installed
-  - As of v0.85.1, the following components are required
-    - `.NET 8.0 Runtime`
-    - `Windows 10 SDK` and/or `Windows 11 SDK`
+  - The coresponding version of `.NET Runtime` that PowerToys use
+  - `Windows 10 SDK` and/or `Windows 11 SDK`
 
 ### VS Solution Setup
 
