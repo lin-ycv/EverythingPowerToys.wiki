@@ -1,11 +1,13 @@
 <div align="center">
 
-# ![](https://rawcdn.githack.com/lin-ycv/EverythingPowerToys/69b10312bfb596089d1f54c9977b8cceca549221/Images/Everything.light.png?min=1) EverythingPowerToys Wiki
+# ![](https://rawcdn.githack.com/lin-ycv/EverythingPowerToys/69b10312bfb596089d1f54c9977b8cceca549221/Images/Everything.light.png) EverythingPowerToys Wiki
 
 </div>
 
 EverythingPowerToys (EPT) is a plugin for the program [PowerToys Run (PTR)](https://learn.microsoft.com/en-us/windows/powertoys/run)  
 This adds the ability to search the computer for files and folders using [Everything](https://www.voidtools.com/) inside PTR
+
+If you want to use Everything inside Command Palette, you need [EverythingCommandPalette](https://github.com/lin-ycv/EverythingCommandPalette)
 
 ## Prerequisites
 
