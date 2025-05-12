@@ -1,5 +1,3 @@
-## Developer
-
 If you want to develop a feature or fix a bug for this project, you'll need to follow the following steps to ensure the project will compile.
 
 ### Prerequisites

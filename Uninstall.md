@@ -1,5 +1,3 @@
-## Uninstall
-
 If you ever feel like EPT isn't for you, you can simply delete the `everything` folder in `%LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Plugins`  
 
 If you would like to further clear all saved settings and records, you can delete the `Community.PowerToys.Run.Plugin.Everything` folder in `%LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Settings\Plugins`

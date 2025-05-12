@@ -1,5 +1,3 @@
-## Known Issues
-
 ### History plugin
 An undesirable behaviour was found regarding to the History plugin [#149](https://github.com/lin-ycv/EverythingPowerToys/issues/149#issuecomment-2558387766). The issue steams from the history plugin executing additional searches, which may cause high CPU usage and long query times.  
 To solve this issue, EPT (v0.88.0+) uses [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), meaning only 1 query process can be active at any given time: new queries will terminate whatever processes the previous query may still be doing.
